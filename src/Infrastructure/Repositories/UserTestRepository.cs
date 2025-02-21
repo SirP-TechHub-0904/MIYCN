@@ -125,23 +125,49 @@ namespace Infrastructure.Repositories
 
             return result;
         }
-
         public async Task UserTestSubmit(List<(long questionId, int answer, string userId, long trainingId)> assessmentData)
         {
             foreach (var (questionId, answer, userId, trainingId) in assessmentData)
             {
-                UserTest nxtest = new UserTest();
-                nxtest.UserId = userId;
-                nxtest.TrainingId = trainingId;
-                nxtest.Answer = answer;
-                nxtest.TrainingTestId = questionId;
-                nxtest.Submitted = true;
-                await _context.UserTests.AddAsync(nxtest);
+                // Check if the user has already submitted this question
+                bool exists = await _context.UserTests
+                    .AnyAsync(ut => ut.UserId == userId
+                                 && ut.TrainingId == trainingId
+                                 && ut.TrainingTestId == questionId);
+
+                if (!exists) // Only insert if the record does not exist
+                {
+                    UserTest nxtest = new UserTest
+                    {
+                        UserId = userId,
+                        TrainingId = trainingId,
+                        Answer = answer,
+                        TrainingTestId = questionId,
+                        Submitted = true
+                    };
+                    await _context.UserTests.AddAsync(nxtest);
+                }
             }
 
-
             await _context.SaveChangesAsync();
-
         }
+
+        //public async Task UserTestSubmit(List<(long questionId, int answer, string userId, long trainingId)> assessmentData)
+        //{
+        //    foreach (var (questionId, answer, userId, trainingId) in assessmentData)
+        //    {
+        //        UserTest nxtest = new UserTest();
+        //        nxtest.UserId = userId;
+        //        nxtest.TrainingId = trainingId;
+        //        nxtest.Answer = answer;
+        //        nxtest.TrainingTestId = questionId;
+        //        nxtest.Submitted = true;
+        //        await _context.UserTests.AddAsync(nxtest);
+        //    }
+
+
+        //    await _context.SaveChangesAsync();
+
+        //}
     }
 }

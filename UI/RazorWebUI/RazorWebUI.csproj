@@ -15,6 +15,21 @@
     <Content Remove="Areas\ITrainings\Pages\BatchPage\Info.cshtml" />
     <Content Remove="Areas\ITrainings\Pages\Category\Info.cshtml" />
     <Content Remove="Areas\ITrainings\Pages\ProviderPage\Info.cshtml" />
+    <Content Remove="wwwroot\img\file\jquery.backstretch.min.js" />
+    <Content Remove="wwwroot\img\file\jquery.cookies.min.js" />
+    <Content Remove="wwwroot\img\file\jquery.countdown.min.js" />
+    <Content Remove="wwwroot\img\file\jquery.js" />
+    <Content Remove="wwwroot\img\file\jquery.mb.ytplayer.min.js" />
+    <Content Remove="wwwroot\img\file\jquery.placeholder.min.js" />
+    <Content Remove="wwwroot\img\file\jquery.plugin.min.js" />
+    <Content Remove="wwwroot\img\file\jquery.validate.min.js" />
+    <Content Remove="wwwroot\img\file\main.js" />
+    <Content Remove="wwwroot\img\file\modernizr.custom.js" />
+    <Content Remove="wwwroot\img\fonts\Biko.woff2" />
+    <Content Remove="wwwroot\img\fonts\cryptocoins.woff2" />
+    <Content Remove="wwwroot\img\fonts\fontawesome-webfont3e6e.woff2" />
+    <Content Remove="wwwroot\img\fonts\iJWKBXyIfDnIV7nBrXw.woff2" />
+    <Content Remove="wwwroot\img\fonts\la-solid-900.woff2" />
   </ItemGroup>
 
   <ItemGroup>
@@ -1658,6 +1673,21 @@
     <None Include="wwwroot\fonts\fontawesome-webfont3e6e.woff2" />
     <None Include="wwwroot\fonts\iJWKBXyIfDnIV7nBrXw.woff2" />
     <None Include="wwwroot\fonts\la-solid-900.woff2" />
+    <None Include="wwwroot\img\file\jquery.backstretch.min.js" />
+    <None Include="wwwroot\img\file\jquery.cookies.min.js" />
+    <None Include="wwwroot\img\file\jquery.countdown.min.js" />
+    <None Include="wwwroot\img\file\jquery.js" />
+    <None Include="wwwroot\img\file\jquery.mb.ytplayer.min.js" />
+    <None Include="wwwroot\img\file\jquery.placeholder.min.js" />
+    <None Include="wwwroot\img\file\jquery.plugin.min.js" />
+    <None Include="wwwroot\img\file\jquery.validate.min.js" />
+    <None Include="wwwroot\img\file\main.js" />
+    <None Include="wwwroot\img\file\modernizr.custom.js" />
+    <None Include="wwwroot\img\fonts\Biko.woff2" />
+    <None Include="wwwroot\img\fonts\cryptocoins.woff2" />
+    <None Include="wwwroot\img\fonts\fontawesome-webfont3e6e.woff2" />
+    <None Include="wwwroot\img\fonts\iJWKBXyIfDnIV7nBrXw.woff2" />
+    <None Include="wwwroot\img\fonts\la-solid-900.woff2" />
     <None Include="wwwroot\js\html2canvas.js" />
     <None Include="wwwroot\js\lga.js" />
     <None Include="wwwroot\js\site.js" />

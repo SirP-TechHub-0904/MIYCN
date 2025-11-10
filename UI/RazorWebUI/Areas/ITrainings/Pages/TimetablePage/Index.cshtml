@@ -8,7 +8,10 @@
 
         @if (User.IsInRole("AdminEditor") || Model.Training.TrainingStatus != Domain.Models.EnumStatus.TrainingStatus.Completed)
         {
-            <a asp-page="./Add" asp-route-id="@Model.Id" class="btn bg-gradient-warning btn-sm" style="float:right;">New Timetable</a>
+            @if (!User.IsInRole("Readonly"))
+            {
+                <a asp-page="./Add" asp-route-id="@Model.Id" class="btn bg-gradient-warning btn-sm" style="float:right;">New Timetable</a>
+            }
         }
         </div>
     <!-- /.card-header -->
@@ -79,14 +82,17 @@
                             @if (User.IsInRole("AdminEditor") || Model.Training.TrainingStatus != Domain.Models.EnumStatus.TrainingStatus.Completed)
                             {
                                 <td>
-                                    <form method="post" enctype="multipart/form-data" asp-page-handler="Delete">
-                                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                                        <input asp-for="Id" type="hidden" value="@item.Id" />
-                                        <input asp-for="TrainingId" type="hidden" value="@item.TrainingId" />
-                                        <input type="submit" value="Delete" class="btn btn-primary" />
+                                    @if (!User.IsInRole("Readonly"))
+                                    {
+                                        <form method="post" enctype="multipart/form-data" asp-page-handler="Delete">
+                                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                            <input asp-for="Id" type="hidden" value="@item.Id" />
+                                            <input asp-for="TrainingId" type="hidden" value="@item.TrainingId" />
+                                            <input type="submit" value="Delete" class="btn btn-primary" />
 
-                                    </form>
-                                </td>
+                                        </form>
+                                    }
+                                    </td>
                             }
                             </tr>
                     }

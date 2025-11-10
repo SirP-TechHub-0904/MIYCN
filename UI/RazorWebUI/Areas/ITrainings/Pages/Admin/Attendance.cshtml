@@ -136,7 +136,7 @@
                                                     @item.User.PhoneNumber
                                                 </td>
                                                 <td>
-                                                   Participant
+                                                    Participant
                                                 </td>
                                                 <td>
                                                     <div class="form-group">
@@ -233,7 +233,7 @@
                                         int ssn = 0;
                                     }
                                     <tbody>
-                                      
+
                                         @foreach (var item in Model.Datas.OrderBy(x => x.User.FirstName).Where(x => x.AccountType == 2))
                                         {
                                             <tr>
@@ -257,7 +257,7 @@
                                                     @item.User.PhoneNumber
                                                 </td>
                                                 <td>
-                                                   Facilitator
+                                                    Facilitator
                                                 </td>
 
                                                 <td>
@@ -585,8 +585,11 @@
                             </div>
                             @if (isSignOutWithinTimeRange)
                             {
-                                <button type="submit" class="btn btn-primary" style="margin-left: 20px;">Update Attendance (Sign Out)</button>
-                            }    <a asp-page="./Info" asp-route-id="@Model.Training.Id" class="btn btn-warning">Back</a>
+                                @if (!User.IsInRole("Readonly"))
+                                {
+                                    <button type="submit" class="btn btn-primary" style="margin-left: 20px;">Update Attendance (Sign Out)</button>
+                                }
+                            } <a asp-page="./Info" asp-route-id="@Model.Training.Id" class="btn btn-warning">Back</a>
                         </form>
 
                     </div>
@@ -600,12 +603,12 @@
 
 </div>
 @if (User.IsInRole("ManageAttendance"))
-    {
-<form method="post" asp-page-handler="DeleteAttendance">
-    <input type="hidden" asp-for="DialyActivityId" value="@Model.DialyActivity.Id" />
-    <input type="hidden" asp-for="TrainingId" value="@Model.DialyActivity.TrainingId" />
-    <input type="submit" value="Remove Attence for Activity @Model.DialyActivity.Date" class="btn btn-danger" />
-</form>
+{
+    <form method="post" asp-page-handler="DeleteAttendance">
+        <input type="hidden" asp-for="DialyActivityId" value="@Model.DialyActivity.Id" />
+        <input type="hidden" asp-for="TrainingId" value="@Model.DialyActivity.TrainingId" />
+        <input type="submit" value="Remove Attence for Activity @Model.DialyActivity.Date" class="btn btn-danger" />
+    </form>
 }
 
 @section Scripts {

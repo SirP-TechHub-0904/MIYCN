@@ -7,10 +7,11 @@
         <h3 class="card-title">MANAGE TRAININGS BATCH (@Model.Datas.Count())</h3>
 
         @if (User.IsInRole("Admin") || User.IsInRole("mSuperAdmin"))
-        {
-            <a asp-page="./Add" class="btn bg-gradient-warning btn-sm" style="float:right;">New Training Batch</a>
-        }
-        
+        {@if (!User.IsInRole("Readonly"))
+            {
+                <a asp-page="./Add" class="btn bg-gradient-warning btn-sm" style="float:right;">New Training Batch</a>
+            } }
+
     </div>
     <!-- /.card-header -->
     <div class="card-body">

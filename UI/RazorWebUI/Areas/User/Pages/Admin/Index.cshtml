@@ -7,11 +7,12 @@
     <div class="card-header">
         <h3 class="card-title">USER MANAGER (@Model.Datas.Count())</h3>
 
-
-        <a asp-page="./Add" class="btn bg-gradient-warning btn-sm" style="float:right;">Register New Account</a>
-        <a asp-page="./UsersWithUsername" class="btn bg-gradient-primary btn-sm" style="float:right;">List Users and Username</a>
-        
-    </div>
+        @if (!User.IsInRole("Readonly"))
+        {
+            <a asp-page="./Add" class="btn bg-gradient-warning btn-sm" style="float:right;">Register New Account</a>
+            <a asp-page="./UsersWithUsername" class="btn bg-gradient-primary btn-sm" style="float:right;">List Users and Username</a>
+        }
+        </div>
     <!-- /.card-header -->
     <div class="card-body">
         <div class="table-responsive">
@@ -74,14 +75,15 @@
                                         <button type="button" class="btn btn-success dropdown-toggle dropdown-icon" data-toggle="dropdown" aria-expanded="false">
                                         </button>
                                         <div class="dropdown-menu" style="">
-
-                                            <a class="dropdown-item" asp-page="./Update" asp-route-id="@item.Id">Edit</a>
-                                            <a class="dropdown-item" asp-page="./UpdateEmail" asp-route-id="@item.Id">Update Email</a>
-                                            <a class="dropdown-item" asp-page="./Reset" asp-route-id="@item.Id">Reset Password</a>
-                                            <a class="dropdown-item" asp-page="./RegistrationStatus" asp-route-id="@item.Id">Registration Status</a>
-                                            <a class="dropdown-item" asp-page="./UpdateUserPermission" asp-route-id="@item.Id">Update User Permission</a>
-
-                                        </div>
+                                            @if (!User.IsInRole("Readonly"))
+                                            {
+                                                <a class="dropdown-item" asp-page="./Update" asp-route-id="@item.Id">Edit</a>
+                                                <a class="dropdown-item" asp-page="./UpdateEmail" asp-route-id="@item.Id">Update Email</a>
+                                                <a class="dropdown-item" asp-page="./Reset" asp-route-id="@item.Id">Reset Password</a>
+                                                <a class="dropdown-item" asp-page="./RegistrationStatus" asp-route-id="@item.Id">Registration Status</a>
+                                                <a class="dropdown-item" asp-page="./UpdateUserPermission" asp-route-id="@item.Id">Update User Permission</a>
+                                            }
+                                            </div>
                                     </div>
                                 </div>
 

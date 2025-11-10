@@ -8,7 +8,10 @@
 
         @if (User.IsInRole("AdminEditor") || Model.Training.TrainingStatus != Domain.Models.EnumStatus.TrainingStatus.Completed)
         {
-            <a asp-page="./Add" asp-route-id="@Model.Training.Id" class="btn bg-gradient-warning btn-sm" style="float:right;">New Gallery</a>
+            @if (!User.IsInRole("Readonly"))
+            {
+                <a asp-page="./Add" asp-route-id="@Model.Training.Id" class="btn bg-gradient-warning btn-sm" style="float:right;">New Gallery</a>
+            }
         }
     </div>
     <div class="card-body">
@@ -89,12 +92,15 @@
                             @if (User.IsInRole("AdminEditor") || Model.Training.TrainingStatus != Domain.Models.EnumStatus.TrainingStatus.Completed)
                             {
                                 <td>
-                                    <form method="post" asp-page-handler="Delete">
-                                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                                        <input type="hidden" asp-for="TrainingId" value="@item.TrainingId" />
-                                        <input type="hidden" asp-for="Id" value="@item.Id" />
-                                        <input type="submit" value="Delete" class="btn btn-danger" />
-                                    </form>
+                                    @if (!User.IsInRole("Readonly"))
+                                    {
+                                        <form method="post" asp-page-handler="Delete">
+                                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                            <input type="hidden" asp-for="TrainingId" value="@item.TrainingId" />
+                                            <input type="hidden" asp-for="Id" value="@item.Id" />
+                                            <input type="submit" value="Delete" class="btn btn-danger" />
+                                        </form>
+                                    }
                                 </td>
                             }
 

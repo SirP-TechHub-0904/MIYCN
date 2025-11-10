@@ -8,9 +8,10 @@
     <div class="card-header">
         <h3 class="card-title">MANAGE TRAININGS QUESTIONS</h3>
 
-
-        <a asp-page="./Add" class="btn bg-gradient-warning btn-sm" style="float:right;">New Question</a>
-
+        @if (!User.IsInRole("Readonly"))
+        {
+            <a asp-page="./Add" class="btn bg-gradient-warning btn-sm" style="float:right;">New Question</a>
+        }
     </div>
     <!-- /.card-header -->
     <div class="card-body">
@@ -52,10 +53,19 @@
                                     @sn
                                 </td>
                                 <td>
-                                    <a asp-page="./Update" asp-route-id="@item.Id">
+                                    @if (!User.IsInRole("Readonly"))
+                                    {
                                         @Html.DisplayFor(modelItem => item.Question)
 
-                                    </a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-page="./Update" asp-route-id="@item.Id">
+                                            @Html.DisplayFor(modelItem => item.Question)
+
+                                        </a>
+                                    }
+
                                 </td>
                                 <td>
                                     @if (item.CorrectAnswer == 1)
@@ -71,7 +81,7 @@
                                         <span>I Don't Know</span>
                                     }
 
-                                     
+
                                 </td>
                                 <td>
                                     @Html.DisplayFor(modelItem => item.Publish)
@@ -131,10 +141,19 @@
                                     @xsn
                                 </td>
                                 <td>
-                                    <a asp-page="./Update" asp-route-id="@item.Id">
+                                    @if (!User.IsInRole("Readonly"))
+                                    {
                                         @Html.DisplayFor(modelItem => item.Question)
 
-                                    </a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-page="./Update" asp-route-id="@item.Id">
+                                            @Html.DisplayFor(modelItem => item.Question)
+
+                                        </a>
+                                    }
+
                                 </td>
                                 <td>
                                     @if (item.CorrectAnswer == 1)

@@ -8,10 +8,12 @@
 
         @if (User.IsInRole("Admin") || User.IsInRole("mSuperAdmin"))
         {
-            <a asp-page="./Add" class="btn bg-gradient-warning btn-sm" style="float:right;">New Training Provider</a>
+            @if (!User.IsInRole("Readonly"))
+            {
+                <a asp-page="./Add" class="btn bg-gradient-warning btn-sm" style="float:right;">New Training Provider</a>
+            }
         }
-       
-    </div>
+        </div>
     <!-- /.card-header -->
     <div class="card-body">
         <div class="table-responsive">
@@ -70,12 +72,13 @@
                                         </button>
                                         <div class="dropdown-menu" style="">
 
+                                            @if (!User.IsInRole("Readonly"))
+                                            {
+                                                <a class="dropdown-item" asp-page="./Update" asp-route-id="@item.Id">Edit</a>
 
-                                            <a class="dropdown-item" asp-page="./Update" asp-route-id="@item.Id">Edit</a>
- 
+                                            }
 
-
-                                        </div>
+                                            </div>
                                     </div>
                                 </div>
 

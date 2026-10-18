@@ -1,4 +1,5 @@
  
+using Application.Common;
 using Domain.Models; 
 using Infrastructure.Context; 
 using MediatR;
@@ -8,9 +9,13 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Net.Http.Headers;
 using Microsoft.OpenApi.Models;
 
-var builder = WebApplication.CreateBuilder(args);
+// Load environment variables from .env file
+DotEnv.Load();
 
-var connectionString = builder.Configuration.GetConnectionString("AppConnection") ?? throw new InvalidOperationException("Connection string 'MovieConnection' not found.");
+var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddEnvironmentVariables();
+
+var connectionString = builder.Configuration.GetConnectionString("AppConnection") ?? throw new InvalidOperationException("Connection string 'AppConnection' not found. Please provide it in .env or appsettings.json.");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(connectionString));

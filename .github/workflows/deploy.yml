@@ -1,0 +1,106 @@
+name: Build and Deploy to Hostinger VPS
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+    inputs:
+      deploy_path:
+        description: 'Target directory on Hostinger VPS'
+        required: false
+        default: '/var/www/miycn'
+      service_name:
+        description: 'Systemd service name to restart'
+        required: false
+        default: 'miycn'
+
+env:
+  DOTNET_VERSION: '8.0.x'
+  PROJECT_PATH: 'UI/MIYCN.UI/MIYCN.UI.csproj'
+  SOLUTION_PATH: 'MIYCN.sln'
+  DEFAULT_DEPLOY_PATH: '/var/www/miycn'
+  DEFAULT_SERVICE_NAME: 'miycn'
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy to Hostinger
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Verify .NET Installation
+        run: dotnet --info
+
+      - name: Restore Dependencies
+        run: dotnet restore ${{ env.SOLUTION_PATH }}
+
+      - name: Build Solution
+        run: dotnet build ${{ env.SOLUTION_PATH }} --configuration Release --no-restore
+
+      - name: Publish Application
+        run: |
+          dotnet publish ${{ env.PROJECT_PATH }} \
+            --configuration Release \
+            --output ./publish \
+            --no-build
+
+      - name: Ensure Deployment Directory on Server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOSTINGER_SERVER_IP }}
+          username: ${{ secrets.HOSTINGER_SSH_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT }}
+          script: |
+            TARGET_PATH="${{ github.event.inputs.deploy_path || env.DEFAULT_DEPLOY_PATH }}"
+            echo "Creating deployment target path: $TARGET_PATH"
+            sudo mkdir -p "$TARGET_PATH"
+            sudo chown -R ${{ secrets.HOSTINGER_SSH_USER }}:${{ secrets.HOSTINGER_SSH_USER }} "$TARGET_PATH"
+            chmod 755 "$TARGET_PATH"
+
+      - name: Copy Build Artifacts to Hostinger VPS (SCP)
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOSTINGER_SERVER_IP }}
+          username: ${{ secrets.HOSTINGER_SSH_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT }}
+          source: "./publish/*"
+          target: "${{ github.event.inputs.deploy_path || env.DEFAULT_DEPLOY_PATH }}"
+          strip_components: 1
+
+      - name: Restart Service and Verify on Hostinger VPS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOSTINGER_SERVER_IP }}
+          username: ${{ secrets.HOSTINGER_SSH_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT }}
+          script: |
+            TARGET_PATH="${{ github.event.inputs.deploy_path || env.DEFAULT_DEPLOY_PATH }}"
+            SERVICE="${{ github.event.inputs.service_name || env.DEFAULT_SERVICE_NAME }}"
+
+            echo "Setting proper permissions on $TARGET_PATH..."
+            sudo chown -R ${{ secrets.HOSTINGER_SSH_USER }}:${{ secrets.HOSTINGER_SSH_USER }} "$TARGET_PATH"
+            sudo chmod -R 755 "$TARGET_PATH"
+
+            # Check if systemd service exists and restart it
+            if systemctl list-unit-files | grep -q "^${SERVICE}.service"; then
+              echo "Restarting service: ${SERVICE}..."
+              sudo systemctl restart "${SERVICE}"
+              sudo systemctl status "${SERVICE}" --no-pager
+            else
+              echo "WARNING: Systemd service '${SERVICE}.service' is not registered yet."
+              echo "If your app runs as a systemd service, create /etc/systemd/system/${SERVICE}.service and run: sudo systemctl daemon-reload && sudo systemctl enable --now ${SERVICE}"
+            fi
+
+            echo "Deployment completed successfully!"

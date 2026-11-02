@@ -1,4 +1,4 @@
-# MIYCN â€” National Training & Verifiable Certification Infrastructure
+# MIYCN — National Training & Verifiable Certification Infrastructure
 
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-Clean%20%2B%20CQRS-0A66C2)](#system-architecture)
@@ -84,22 +84,22 @@ flowchart TB
 
 ```text
 MIYCN/
-â”œâ”€â”€ .github/workflows/
-â”‚   â””â”€â”€ deploy.yml                 # Automated CI/CD pipeline (Build, Publish & SSH/SCP to Linux systemd)
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ Domain/                    # Enterprise entities, enums, DTOs, and repository interfaces
-â”‚   â”œâ”€â”€ Application/               # CQRS Commands, Queries, Handlers (MediatR), and DI extensions
-â”‚   â”œâ”€â”€ Infrastructure/            # EF Core DbContext, SQL Server migrations, and repository implementations
-â”‚   â”œâ”€â”€ API/                       # Companion ASP.NET Core Web API project
-â”‚   â”œâ”€â”€ AWS/                       # Amazon S3 object storage service abstraction
-â”‚   â””â”€â”€ PostmarkEmailService/      # Transactional email client & webhook models
-â”œâ”€â”€ XYZSMS/                        # SMS notification & delivery status integration library
-â”œâ”€â”€ UI/
-â”‚   â””â”€â”€ MIYCN.UI/                  # Primary ASP.NET Core 8 Razor Pages web portal (186 Razor views across 6 Areas)
-â”œâ”€â”€ tests/
-â”‚   â””â”€â”€ Test/                      # Automated unit/integration test project
-â”œâ”€â”€ .env.example                   # Sanitized environment variable template
-â””â”€â”€ MIYCN.sln                      # Visual Studio Solution
+├── .github/workflows/
+│   └── deploy.yml                 # Automated CI/CD pipeline (Build, Publish & SSH/SCP to Linux systemd)
+├── src/
+│   ├── Domain/                    # Enterprise entities, enums, DTOs, and repository interfaces
+│   ├── Application/               # CQRS Commands, Queries, Handlers (MediatR), and DI extensions
+│   ├── Infrastructure/            # EF Core DbContext, SQL Server migrations, and repository implementations
+│   ├── API/                       # Companion ASP.NET Core Web API project
+│   ├── AWS/                       # Amazon S3 object storage service abstraction
+│   └── PostmarkEmailService/      # Transactional email client & webhook models
+├── XYZSMS/                        # SMS notification & delivery status integration library
+├── UI/
+│   └── MIYCN.UI/                  # Primary ASP.NET Core 8 Razor Pages web portal (186 Razor views across 6 Areas)
+├── tests/
+│   └── Test/                      # Automated unit/integration test project
+├── .env.example                   # Sanitized environment variable template
+└── MIYCN.sln                      # Visual Studio Solution
 ```
 
 ---
@@ -167,4 +167,3 @@ Production deployments are automated via [`.github/workflows/deploy.yml`](.githu
 Chief Technology Officer & Enterprise Systems Architect  
 - GitHub: [@SirP-TechHub-0904](https://github.com/SirP-TechHub-0904)  
 - LinkedIn: [Peter Emeka Onwuka](https://www.linkedin.com/in/onwuka-peter-emeka)
-

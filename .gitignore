@@ -370,3 +370,6 @@ appsettings.*.json
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
